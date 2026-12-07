@@ -411,7 +411,7 @@ const singletons: Record<string, SeedDoc> = {
     eyebrow: 'Frequently asked',
     metaTitle: 'Self-Serve & Touchless Car Wash FAQ · Forest Park IL',
     metaDescription:
-      'Answers to common questions about Spotless Carwash in Forest Park, IL — how touchless and self-serve bays work, token pricing, hours, and heated winter bays.',
+      'Answers to common questions about Spotless Carwash in Forest Park, IL — how touchless and self-serve bays work, hours, and heated winter bays.',
     heading: 'Questions, **answered**.',
     subhead:
       "Everything you might want to know before you pull up — touchless vs. self-serve, hours, heated bays, tokens, and what to do once you're in the bay.",
@@ -547,7 +547,7 @@ const singletons: Record<string, SeedDoc> = {
     kickerLabel: 'Privacy',
     heading: 'Privacy Policy',
     lastUpdatedLabel: 'Last updated:',
-    lastUpdatedDate: 'May 2026',
+    lastUpdatedDate: 'December 2026',
     intro:
       'This privacy policy describes how Spotless Carwash (“we,” “us”) collects and uses information when you visit our website at spotlesscarwash.com or our two locations in Forest Park, IL.',
     sections: [
@@ -557,10 +557,6 @@ const singletons: Record<string, SeedDoc> = {
           {
             text:
               '**Email addresses** when you subscribe to our newsletter. We use this only to send the discounts, seasonal promos, and occasional free wash codes described at signup. You can unsubscribe at any time using the link in any email.',
-          },
-          {
-            text:
-              '**Token purchase information** when you buy wash tokens online. Payment is processed by our third-party payment provider (currently PayPal). We do not store your full card or payment account details on this site.',
           },
           {
             text:

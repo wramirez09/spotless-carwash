@@ -1,9 +1,9 @@
 export type FAQ = { q: string; a: string }
 
-// Token prices are NOT written here. Answers name them with placeholders
-// ({packPrices}, {discount}, …) that are filled from Stripe at render time —
-// see lib/pricingCopy.ts — so an admin price change can't leave the FAQ
-// quoting last month's numbers.
+// Fallback for the faqEntry documents in Sanity, which win whenever they
+// exist. Prices are not written here: an answer that quotes one uses the
+// placeholders in lib/pricingCopy.ts, filled from live pricing at render time.
+// Token purchase questions were removed with online token sales.
 
 export const faqs: FAQ[] = [
   {
@@ -13,14 +13,6 @@ export const faqs: FAQ[] = [
   {
     q: 'How do I use a self-serve car wash bay?',
     a: 'Pull in and pay at the meter ($4.00 for 5 minutes — cash, card, tap, or Apple Pay), then dial through the nine settings: tire & wheel cleaner, low-pressure presoak, high-pressure detergent, foaming brush, high-pressure rinse, clear coat sealant, Durashield, and spot-free rinse. Always work top-down, let the presoak dwell 10–20 seconds, and finish on spot-free rinse — never Durashield as the last step.',
-  },
-  {
-    q: 'Are car wash tokens worth it?',
-    a: 'Yes. Wash tokens offer added value and convenience for frequent customers. There is a token for each of our washes — {washPrices} — and every pack of four comes with {discount} off. Tokens never expire and can be used at either Forest Park location.',
-  },
-  {
-    q: 'What does a wash token cost?',
-    a: 'Wash tokens are sold in packs: {packPrices}. Prices include the {discount} pack discount, applied automatically at checkout. Each token is good for the wash of the same value — {washPrices}.',
   },
   {
     q: 'What are your hours?',
@@ -36,6 +28,6 @@ export const faqs: FAQ[] = [
   },
   {
     q: 'Do tokens expire?',
-    a: 'No. Spotless wash tokens never expire and are not site-restricted — buy them once, use them whenever, at either Forest Park location.',
+    a: 'No. Spotless wash tokens never expire and can be used at either Forest Park location with no restrictions.',
   },
 ]
