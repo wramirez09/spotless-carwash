@@ -51,13 +51,12 @@ async function requireAdmin(): Promise<string | null> {
 const EXPIRED = 'Your session has expired. Sign in again.'
 
 /**
- * Everything a pricing change touches. The storefront caches the banner and
- * the pack cards, so a change that isn't revalidated here would be invisible
- * until the next deploy — the exact problem this feature exists to solve.
+ * Everything a pricing change touches. Site pages that read pricing (the wash
+ * cards' Most Popular pick, the FAQ) are cached, so a change that isn't
+ * revalidated here would be invisible until the next deploy.
  */
 function revalidateStorefront(): void {
   revalidatePath('/admin/pricing')
-  revalidatePath('/buy-tokens')
   revalidatePath('/', 'layout')
 }
 

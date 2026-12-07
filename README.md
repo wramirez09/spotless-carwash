@@ -1,6 +1,8 @@
 # Spotless Car Wash
 
-Marketing and self-serve token purchase site for Spotless Car Wash (Madison St & Roosevelt Rd locations). Built with Next.js 15, Sanity, Stripe, and Tailwind.
+Marketing site for Spotless Car Wash (Madison St & Roosevelt Rd locations). Built with Next.js 15, Sanity, Stripe, and Tailwind.
+
+Wash tokens are no longer sold on the site (removed December 2026); `/buy-tokens` and everything under it redirect home.
 
 ## Screens
 
@@ -20,7 +22,7 @@ Marketing and self-serve token purchase site for Spotless Car Wash (Madison St &
 
 - **Next.js 15** (App Router) + React 18
 - **Sanity** CMS (embedded Studio at `/studio`)
-- **Stripe** for token purchases (`/buy-tokens`)
+- **Stripe** for pricing data and the webhook that still serves existing token orders and subscriptions
 - **Tailwind CSS** + styled-components
 - **Playwright** for e2e tests
 
@@ -51,7 +53,7 @@ Create `.env.local` with Sanity and Stripe credentials (project ID, dataset, API
 
 ## Structure
 
-- `app/` — routes (home, locations, buy-tokens, faq, studio, legal, API)
+- `app/` — routes (home, locations, faq, studio, admin, legal, API)
 - `src/components/` — page sections and shared UI
 - `src/data/` — static location data
 - `sanity/` — schema and Studio config

@@ -4,7 +4,6 @@ import Link from 'next/link'
 import Washes from '@/src/components/Washes'
 import Bays from '@/src/components/Bays'
 import OtherServices from '@/src/components/OtherServices'
-import Tokens from '@/src/components/Tokens'
 // import Email from '@/src/components/Email'
 import LocalBusinessSchema from '@/src/components/seo/LocalBusinessSchema'
 import BreadcrumbSchema from '@/src/components/seo/BreadcrumbSchema'
@@ -455,7 +454,6 @@ export default async function Page() {
       <Washes />
       <Bays photoOverrides={bayOverrides} />
       <OtherServices />
-      <Tokens />
       {/* <Email /> */}
     </>
   )

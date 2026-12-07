@@ -13,12 +13,10 @@ export type NavData = {
   logo?: ImageWithAlt | null
   sectionLinks: NavLink[]
   pageLinks: NavLink[]
-  paypalUrl: string
   phone: string
   phoneHref: string
   email: string
   hoursLine: string
-  buyTokensLabel: string
 }
 
 export default function NavClient({ data, ribbonText }: { data: NavData; ribbonText?: string }) {
@@ -104,20 +102,13 @@ export default function NavClient({ data, ribbonText }: { data: NavData; ribbonT
           })}
         </div>
 
-        <Link
-          href={data.paypalUrl}
-          className="ml-auto md:ml-0 bg-yellow-400 text-blue-700 px-4 py-2.5 rounded-full font-extrabold text-sm hover:bg-white transition"
-        >
-          {data.buyTokensLabel}
-        </Link>
-
         <button
           type="button"
           onClick={() => setOpen((x) => !x)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="md:hidden w-10 h-10 -mr-1 flex items-center justify-center rounded-full hover:bg-white/10 transition"
+          className="md:hidden ml-auto w-10 h-10 -mr-1 flex items-center justify-center rounded-full hover:bg-white/10 transition"
         >
           {open ? (
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -258,14 +249,6 @@ export default function NavClient({ data, ribbonText }: { data: NavData; ribbonT
             </a>
             <div className="text-blue-200 text-sm">{data.hoursLine}</div>
           </div>
-
-          <Link
-            href={data.paypalUrl}
-            onClick={close}
-            className="bg-yellow-400 text-blue-700 text-center py-3.5 rounded-full font-extrabold text-sm hover:bg-white transition"
-          >
-            {data.buyTokensLabel}
-          </Link>
         </div>
       </div>
     </nav>

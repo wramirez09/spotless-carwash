@@ -113,38 +113,6 @@ export default function UnderConstructionPage() {
             </a>
           </div>
 
-          <section className="mt-10 rounded-[32px] border border-white/20 bg-white/10 p-5 shadow-[0_35px_70px_-35px_rgba(0,0,0,0.35)] backdrop-blur-sm">
-            <div className="max-w-[980px] mx-auto flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-[0.26em] text-[#cfe0ff]">Buy wash tokens</p>
-                <p className="mt-1 text-xl font-black text-white">Save up to 20% on ultimate washes</p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="https://www.paypal.com/ncp/payment/VZ896M2HPTEPC"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-full bg-yellow-400 px-6 py-3.5 text-blue-950 font-extrabold shadow-lg shadow-yellow-400/20 transition hover:bg-yellow-300"
-                >
-                  <span>Buy tokens</span>
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M13 5l7 7-7 7" />
-                    <path d="M5 12h14" />
-                  </svg>
-                </a>
-                <a
-                  href="tel:+17087712945"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3.5 text-sm font-bold text-white transition hover:border-white"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
-                  </svg>
-                  Call (708) 771-2945
-                </a>
-              </div>
-            </div>
-          </section>
-
           {/* PROMOTIONS SIGNUP */}
           <PromotionSignup />
 

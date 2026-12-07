@@ -4,7 +4,6 @@ import { draftMode, headers } from 'next/headers'
 import Script from 'next/script'
 import VisualEditing from 'next-sanity/visual-editing/client-component'
 import Nav from '@/src/components/Nav'
-import SalesBanner from '@/src/components/SalesBanner'
 import Footer from '@/src/components/Footer'
 import ExitPreviewButton from '@/src/components/ExitPreviewButton'
 import { sanityFetch } from '@/lib/sanityFetch'
@@ -152,7 +151,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         )}
         {!hideChrome && (
           <div className="sticky top-0 z-50">
-            <SalesBanner />
             <Nav />
           </div>
         )}
