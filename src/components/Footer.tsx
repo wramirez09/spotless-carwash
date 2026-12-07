@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { sanityFetch } from '@/lib/sanityFetch'
 import type { ImageWithAlt } from '@/lib/sanityImage'
 import SanityImage from './SanityImage'
-import { isSubscribeHref, subscriptionsEnabled } from '@/lib/featureFlags'
+import { withoutTokenPurchaseLinks } from '@/lib/tokenLinks'
 
 type Item = { href: string; label: string; external?: boolean }
 type Col = { title: string; items: Item[] }
@@ -39,8 +39,6 @@ const FOOTER_FALLBACK: FooterData = {
       items: [
         { href: '/#washes', label: 'Wash packages' },
         { href: '/#bays', label: 'Bays' },
-        { href: '/#tokens', label: 'Wash tokens' },
-        { href: '/buy-tokens/subscribe', label: 'Token subscription' },
         { href: '/#how', label: 'How it works' },
         { href: '/faq', label: 'FAQ' },
       ],
@@ -58,34 +56,13 @@ const FOOTER_FALLBACK: FooterData = {
   kicker: 'Keep it clean.',
 }
 
-const SUBSCRIBE_ITEM = { href: '/buy-tokens/subscribe', label: 'Token subscription' }
-
 /**
- * Guarantee the wash-club link is in the footer.
- *
- * Footer columns come from Sanity whenever the document has any, so the
- * fallback above never reaches the live site on its own. This appends the link
- * to the first column that doesn't already contain it — preferring a column
- * titled "Site" — and no-ops once it exists in Sanity, handing control back to
- * the Studio.
+ * Drop links to the removed token page and sections. Footer columns come from
+ * Sanity whenever the document has any, and the live document still has a
+ * "Wash tokens" link to /#tokens.
  */
-function withSubscribeItem(columns: Col[]): Col[] {
-  // Gated off: strip any subscribe item, including one authored in Sanity.
-  if (!subscriptionsEnabled()) {
-    return columns.map((c) => ({
-      ...c,
-      items: (c.items ?? []).filter((i) => !isSubscribeHref(i.href)),
-    }))
-  }
-  const already = columns.some((c) =>
-    (c.items ?? []).some((i) => isSubscribeHref(i.href)),
-  )
-  if (already) return columns
-  const targetIdx = columns.findIndex((c) => /site/i.test(c.title ?? ''))
-  const idx = targetIdx === -1 ? 0 : targetIdx
-  return columns.map((c, i) =>
-    i === idx ? { ...c, items: [...(c.items ?? []), SUBSCRIBE_ITEM] } : c,
-  )
+function withoutTokenLinks(columns: Col[]): Col[] {
+  return columns.map((c) => ({ ...c, items: withoutTokenPurchaseLinks(c.items ?? []) }))
 }
 
 export default async function Footer() {
@@ -93,7 +70,7 @@ export default async function Footer() {
   const footer: FooterData = {
     ...FOOTER_FALLBACK,
     ...(data ?? {}),
-    columns: withSubscribeItem(
+    columns: withoutTokenLinks(
       data?.columns?.length ? data.columns : FOOTER_FALLBACK.columns,
     ),
   }

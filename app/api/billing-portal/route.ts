@@ -77,7 +77,8 @@ export async function POST(req: Request) {
     const configuration = getBillingPortalConfigId()
     const session = await stripe.billingPortal.sessions.create({
       customer: sub.stripe_customer_id,
-      return_url: `${siteUrl || 'https://spotlessautowash.com'}/buy-tokens/subscribe`,
+      // The subscribe page is gone; existing subscribers return to the home page.
+      return_url: `${siteUrl || 'https://spotlessautowash.com'}/`,
       // Unset falls back to the account's default portal configuration.
       ...(configuration ? { configuration } : {}),
     })

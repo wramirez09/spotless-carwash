@@ -23,7 +23,7 @@ const FALLBACK: Copy = {
   kickerLabel: 'Privacy',
   heading: 'Privacy Policy',
   lastUpdatedLabel: 'Last updated:',
-  lastUpdatedDate: 'May 2026',
+  lastUpdatedDate: 'December 2026',
   intro:
     'This privacy policy describes how Spotless Carwash (“we,” “us”) collects and uses information when you visit our website at spotlessautowash.com or our two locations in Forest Park, IL.',
   sections: [
@@ -33,10 +33,6 @@ const FALLBACK: Copy = {
         {
           text:
             '**Email addresses** when you subscribe to our newsletter. We use this only to send the discounts, seasonal promos, and occasional free wash codes described at signup. You can unsubscribe at any time using the link in any email.',
-        },
-        {
-          text:
-            '**Token purchase information** when you buy wash tokens online. Payment is processed by our third-party payment provider (currently PayPal). We do not store your full card or payment account details on this site.',
         },
         {
           text:

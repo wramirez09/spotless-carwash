@@ -8,6 +8,15 @@ const nextConfig = {
   // build its own directory so it can run while dev stays up. Unset (the
   // normal case, including on Vercel) behaves exactly as before.
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
+  // Token purchasing was removed from the site. The old checkout and
+  // subscription URLs are indexed and may be linked from elsewhere (Google,
+  // social posts, saved bookmarks), so send them home rather than to a 404.
+  async redirects() {
+    return [
+      { source: '/buy-tokens', destination: '/', permanent: true },
+      { source: '/buy-tokens/:path*', destination: '/', permanent: true },
+    ]
+  },
   images: {
     // SanityImage renders at quality 80; Next 16 requires every quality used
     // to be declared here or it throws instead of warning.

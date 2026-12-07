@@ -17,7 +17,7 @@ const FALLBACK = {
   eyebrow: 'Frequently asked',
   metaTitle: 'Self-Serve & Touchless Car Wash FAQ · Forest Park IL',
   metaDescription:
-    'Answers to common questions about Spotless Carwash in Forest Park, IL — how touchless and self-serve bays work, token pricing, hours, and heated winter bays.',
+    'Answers to common questions about Spotless Carwash in Forest Park, IL — how touchless and self-serve bays work, hours, and heated winter bays.',
   heading: 'Questions, **answered**.',
   subhead:
     "Everything you might want to know before you pull up — touchless vs. self-serve, hours, heated bays, tokens, and what to do once you're in the bay.",
@@ -31,7 +31,8 @@ async function loadFaq() {
     getCheckoutPricing(),
   ])
   const page = { ...FALLBACK, ...(data?.page ?? {}) }
-  // Token prices in answers come from Stripe (lib/pricingCopy.ts).
+  // Any price placeholders in answers are filled from live pricing
+  // (lib/pricingCopy.ts).
   const faqs = fillFaqs(
     data?.faqs?.length ? data.faqs : fallbackFaqs,
     fallbackFaqs,
