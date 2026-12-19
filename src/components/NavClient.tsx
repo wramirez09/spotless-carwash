@@ -21,26 +21,12 @@ export type NavData = {
 
 export default function NavClient({ data, ribbonText }: { data: NavData; ribbonText?: string }) {
   const [open, setOpen] = useState(false)
-  // The nav is sticky (see app/layout.tsx), so the ribbon would otherwise hold
-  // ~37px of the viewport for the whole page. Collapse it once the user starts
-  // scrolling and bring it back at the very top.
-  const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname() ?? ''
   const isActive = (href: string) => {
     if (!href || href.startsWith('/#') || href.startsWith('#')) return false
     return pathname === href || pathname.startsWith(href + '/')
   }
 
-  useEffect(() => {
-    const onScroll = () =>
-      // Hysteresis: hide past 24px, only re-show back under 4px. A single
-      // threshold flip-flops when the scroll position sits right on it, which
-      // reads as a twitch.
-      setScrolled((prev) => (prev ? window.scrollY > 4 : window.scrollY > 24))
-    onScroll() // honour a restored scroll position on load
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -72,16 +58,25 @@ export default function NavClient({ data, ribbonText }: { data: NavData; ribbonT
           )}
         </Link>
 
-        <div className="ml-auto hidden md:flex flex-wrap gap-1.5">
-          {data.sectionLinks.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="px-3.5 py-2 rounded-full font-semibold text-sm text-blue-100 hover:bg-white/10 hover:text-white transition"
-            >
-              {l.label}
-            </Link>
-          ))}
+
+<div className="ml-auto hidden lg:flex flex-wrap gap-1.5">
+  {data.sectionLinks.map((l) => (
+    <Link
+      key={l.href}
+      href={l.href}
+      data-wash-club-event={
+        l.href === '/#wash-club' ||
+        l.href === '#wash-club'
+          ? 'wash_club_click'
+          : undefined
+      }
+      data-wash-club-source="desktop_navigation"
+      className="px-3.5 py-2 rounded-full font-semibold text-sm text-blue-100 hover:bg-white/10 hover:text-white transition"
+    >
+      {l.label}
+    </Link>
+  ))}
+
           {data.pageLinks.map((l) => {
             const active = isActive(l.href)
             return (
@@ -108,7 +103,7 @@ export default function NavClient({ data, ribbonText }: { data: NavData; ribbonT
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="md:hidden ml-auto w-10 h-10 -mr-1 flex items-center justify-center rounded-full hover:bg-white/10 transition"
+          className="lg:hidden ml-auto w-10 h-10 -mr-1 flex items-center justify-center rounded-full hover:bg-white/10 transition"
         >
           {open ? (
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -123,33 +118,29 @@ export default function NavClient({ data, ribbonText }: { data: NavData; ribbonT
       </div>
       </div>
 
-      {ribbonText && (
-        <div
-          data-ribbon
-          aria-hidden={scrolled}
-          // Collapse via grid-template-rows 1fr -> 0fr: it animates to the row's
-          // real height, so there's no magic max-height to mismatch the content.
-          // Deliberately NOT animating opacity — fading the bar makes it
-          // translucent mid-transition and the blue hero shows through, which is
-          // the twitch. The border lives inside the clipped row so it collapses
-          // with the content instead of snapping (border-width can't transition).
-          className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${
-            scrolled ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'
-          }`}
-        >
-          <div className="overflow-hidden">
-            <div className="bg-yellow-400 text-blue-700 border-b-[3px] border-blue-700">
-              <div className="max-w-[1240px] mx-auto px-5 md:px-7 py-2 text-center text-[12px] sm:text-[13px] font-extrabold tracking-[0.14em] uppercase">
-                {ribbonText}
-              </div>
+
+
+{ribbonText && (
+  <div data-ribbon>
+    <Link
+      href="/#wash-club"
+      onClick={close}
+      data-wash-club-event="wash_club_click"
+      data-wash-club-source="announcement_banner"
+
+            className="block bg-yellow-400 text-blue-700 border-b-[3px] border-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-blue-700"
+          >
+            <div className="max-w-[1240px] mx-auto px-5 md:px-7 py-2 text-center text-[12px] sm:text-[13px] font-extrabold tracking-[0.14em] uppercase">
+              {ribbonText}
             </div>
-          </div>
+          </Link>
         </div>
       )}
 
+
       {open && (
         <div
-          className="md:hidden fixed inset-0 top-[64px] bg-blue-500/40 backdrop-blur-sm z-40"
+          className="lg:hidden fixed inset-0 top-[64px] bg-blue-500/40 backdrop-blur-sm z-40"
           onClick={close}
           aria-hidden
         />
@@ -158,7 +149,7 @@ export default function NavClient({ data, ribbonText }: { data: NavData; ribbonT
       <div
         id="mobile-menu"
         className={
-          'md:hidden absolute left-0 right-0 top-full bg-blue-700 border-b-[3px] border-blue-700 shadow-[0_24px_60px_rgba(8,24,63,.45)] z-50 overflow-y-auto max-h-[calc(100vh-64px)] transition-all duration-200 ease-out ' +
+          'lg:hidden absolute left-0 right-0 top-full bg-blue-700 border-b-[3px] border-blue-700 shadow-[0_24px_60px_rgba(8,24,63,.45)] z-50 overflow-y-auto max-h-[calc(100vh-64px)] transition-all duration-200 ease-out ' +
           (open
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-2 pointer-events-none')
@@ -169,16 +160,25 @@ export default function NavClient({ data, ribbonText }: { data: NavData; ribbonT
             <div className="text-[11px] font-bold tracking-[0.22em] uppercase text-blue-200 mb-3">
               Browse
             </div>
-            {data.sectionLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={close}
-                className="py-3 border-b border-white/10 font-semibold text-white hover:text-yellow-400 transition"
-              >
-                {l.label}
-              </Link>
-            ))}
+
+{data.sectionLinks.map((l) => (
+  <Link
+    key={l.href}
+    href={l.href}
+    onClick={close}
+    data-wash-club-event={
+      l.href === '/#wash-club' ||
+      l.href === '#wash-club'
+        ? 'wash_club_click'
+        : undefined
+    }
+    data-wash-club-source="mobile_navigation"
+    className="py-3 border-b border-white/10 font-semibold text-white hover:text-yellow-400 transition"
+  >
+    {l.label}
+  </Link>
+))}
+
             {data.pageLinks.map((l) => (
               <Link
                 key={l.href}

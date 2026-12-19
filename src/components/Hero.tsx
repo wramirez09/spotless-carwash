@@ -53,7 +53,7 @@ const HERO_FALLBACK: Required<Omit<HeroData, 'backgroundImage'>> = {
   subheadYellow: "Forest Park's touchless car wash. For 30 years.",
   subheadBody:
     'Heated indoor bays. No brushes. Open 7am–10pm, every day since 1995.',
-  primaryCta: { label: 'See wash packages', href: '#washes', external: false },
+  primaryCta: { label: 'Join the Wash Club', href: '/#wash-club', external: false },
   secondaryCta: { label: 'How it works', href: '#how', external: false },
   tickerItems: [
     'KEEP IT CLEAN',
@@ -89,9 +89,26 @@ type HeroQueryResult = {
   lights?: { redLabel?: string; yellowLabel?: string; greenLabel?: string } | null
 }
 
+
 export default async function Hero() {
   const result = await sanityFetch<HeroQueryResult>(HERO_QUERY)
-  const hero = { ...HERO_FALLBACK, ...(result?.hero ?? {}) }
+
+  const hero = {
+    ...HERO_FALLBACK,
+    ...(result?.hero ?? {}),
+    primaryCta: {
+      label:
+        result?.hero?.primaryCta?.label ??
+        HERO_FALLBACK.primaryCta.label,
+      href:
+        result?.hero?.primaryCta?.href ??
+        HERO_FALLBACK.primaryCta.href,
+      external:
+        result?.hero?.primaryCta?.external ??
+        HERO_FALLBACK.primaryCta.external,
+    },
+  }
+
   const headline1 = hero.headlineLine1
   const lightLabels: HeroLightsLabels = {
     wait: result?.lights?.redLabel,
@@ -146,7 +163,14 @@ export default async function Hero() {
           </p>
           <div className="flex gap-3 mt-8 flex-wrap">
             <a
-              href={hero.primaryCta.href}
+href={hero.primaryCta.href}
+data-wash-club-event={
+  hero.primaryCta.href === '/#wash-club' ||
+  hero.primaryCta.href === '#wash-club'
+    ? 'wash_club_click'
+    : undefined
+}
+data-wash-club-source="homepage_hero"
               className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full font-bold text-[15px] bg-yellow-400 text-blue-700 hover:-translate-y-px hover:shadow-[0_8px_24px_rgba(255,217,61,.35)] transition"
             >
               {hero.primaryCta.label}

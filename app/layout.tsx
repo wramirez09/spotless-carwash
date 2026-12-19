@@ -6,6 +6,7 @@ import VisualEditing from 'next-sanity/visual-editing/client-component'
 import Nav from '@/src/components/Nav'
 import Footer from '@/src/components/Footer'
 import ExitPreviewButton from '@/src/components/ExitPreviewButton'
+import WashClubAnalytics from '@/src/components/WashClubAnalytics'
 import { sanityFetch } from '@/lib/sanityFetch'
 import './globals.css'
 
@@ -154,7 +155,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Nav />
           </div>
         )}
-        <main>{children}</main>
+{isProduction && !hideChrome && !isDraft && (
+  <WashClubAnalytics />
+)}
+<main>{children}</main>
         {!hideChrome && <Footer />}
         {isDraft && (
           <>

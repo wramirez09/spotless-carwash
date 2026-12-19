@@ -15,10 +15,21 @@ test.describe('Homepage', () => {
     }
   })
 
-  test('hero primary CTA scrolls to washes section', async ({ page }) => {
+  test('hero primary CTA scrolls to Wash Club section', async ({ page }) => {
     await page.goto('/')
-    await page.locator('header a[href="#washes"]').first().click()
-    await expect(page).toHaveURL(/#washes$/)
+
+    const cta = page.locator('header').getByRole('link', {
+      name: 'Join the Wash Club',
+      exact: true,
+    })
+
+    await expect(cta).toBeVisible()
+    await expect(cta).toHaveAttribute('href', '/#wash-club')
+
+    await cta.click()
+
+    await expect(page).toHaveURL(/#wash-club$/)
+    await expect(page.locator('section#wash-club')).toBeInViewport()
   })
 })
 
