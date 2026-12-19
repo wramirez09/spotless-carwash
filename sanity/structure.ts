@@ -9,6 +9,7 @@ const SINGLETON_LABELS: Record<string, string> = {
   heroLights: 'Hero lights',
   washesSection: 'Washes — section',
   howSection: 'How it works',
+  washClubSection: 'Wash Club — Memberships',
   locationsSection: 'Locations — section',
   bays: 'Bays',
   testimonialSection: 'Testimonials',

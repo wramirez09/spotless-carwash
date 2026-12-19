@@ -1,6 +1,8 @@
+
 import Hero from '@/src/components/Hero'
 import Washes from '@/src/components/Washes'
 import How from '@/src/components/How'
+import Membership from '@/src/components/Membership'
 import Locations from '@/src/components/Locations'
 import Bays from '@/src/components/Bays'
 import Testimonial from '@/src/components/Testimonial'
@@ -26,6 +28,7 @@ export default function HomePage() {
       <Hero />
       <Washes />
       <How />
+      <Membership />
       <Locations />
       <Bays />
       <Testimonial />

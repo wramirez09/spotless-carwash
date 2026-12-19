@@ -1,3 +1,4 @@
+
 import NavClient, { type NavData } from './NavClient'
 import { sanityFetch } from '@/lib/sanityFetch'
 import { withoutTokenPurchaseLinks } from '@/lib/tokenLinks'
@@ -13,11 +14,13 @@ const NAV_QUERY = `*[_type == "navbar"][0]{
   ribbonText
 }`
 
-const RIBBON_FALLBACK = "Since 1995 · Forest Park's car wash for 30 years"
+const RIBBON_FALLBACK =
+  'New! Join the Spotless Wash Club starting at $32.99 per month.'
 
 const NAV_FALLBACK: NavData = {
   sectionLinks: [
     { label: 'Washes', href: '/#washes' },
+    { label: 'Wash Club', href: '/#wash-club' },
     { label: 'How it works', href: '/#how' },
     { label: 'Bays', href: '/#bays' },
     { label: 'Services', href: '/#services' },
@@ -34,14 +37,25 @@ const NAV_FALLBACK: NavData = {
 }
 
 export default async function Nav() {
-  const data = await sanityFetch<Partial<NavData> & { ribbonText?: string }>(NAV_QUERY)
+  const data = await sanityFetch<
+    Partial<NavData> & { ribbonText?: string }
+  >(NAV_QUERY)
+
   const nav: NavData = {
     ...NAV_FALLBACK,
     ...(data ?? {}),
-    // The live navbar document still links to the removed token section, so
-    // token links are dropped here whatever the Studio holds.
-    sectionLinks: withoutTokenPurchaseLinks(data?.sectionLinks ?? NAV_FALLBACK.sectionLinks),
-    pageLinks: withoutTokenPurchaseLinks(data?.pageLinks ?? NAV_FALLBACK.pageLinks),
+    sectionLinks: withoutTokenPurchaseLinks(
+      data?.sectionLinks ?? NAV_FALLBACK.sectionLinks
+    ),
+    pageLinks: withoutTokenPurchaseLinks(
+      data?.pageLinks ?? NAV_FALLBACK.pageLinks
+    ),
   }
-  return <NavClient data={nav} ribbonText={data?.ribbonText || RIBBON_FALLBACK} />
+
+  return (
+    <NavClient
+      data={nav}
+      ribbonText={data?.ribbonText ?? RIBBON_FALLBACK}
+    />
+  )
 }

@@ -1,8 +1,9 @@
+
 export type FAQ = { q: string; a: string }
 
 // Fallback for the faqEntry documents in Sanity, which win whenever they
-// exist. Prices are not written here: an answer that quotes one uses the
-// placeholders in lib/pricingCopy.ts, filled from live pricing at render time.
+// exist. Stripe-managed token prices use placeholders in lib/pricingCopy.ts.
+// Wash Club membership pricing follows the supplied Touch4Wash plan details.
 // Token purchase questions were removed with online token sales.
 
 export const faqs: FAQ[] = [
@@ -29,5 +30,31 @@ export const faqs: FAQ[] = [
   {
     q: 'Do tokens expire?',
     a: 'No. Spotless wash tokens never expire and can be used at either Forest Park location with no restrictions.',
+  },
+
+  // Spotless Wash Club membership FAQs
+  {
+    q: 'What is the Spotless Wash Club?',
+    a: 'A monthly membership with one automatic wash per day at your selected wash level. Plans start at $32.99 per month.',
+  },
+  {
+    q: 'What is the difference between the memberships?',
+    a: 'Ultimate includes the Ultimate automatic wash; Supreme includes the Supreme automatic wash with DuraShield wax. VIP includes any automatic wash level plus up to four self-serve washes per month.',
+  },
+  {
+    q: 'Can I use my membership at other Spotless locations?',
+    a: 'Yes, one membership works at all Spotless locations.',
+  },
+  {
+    q: 'How do I use the Touch4Wash app at the car wash?',
+    a: 'Download Touch4Wash, select your location and wash bay, then follow the prompts to activate your wash.',
+  },
+  {
+    q: 'Can I earn rewards without a membership?',
+    a: 'Yes. Pay for eligible individual washes through Touch4Wash and earn loyalty rewards. No Wash Club membership is required.',
+  },
+  {
+    q: 'Can I cancel my membership?',
+    a: 'Yes. Plans are billed monthly and can be canceled anytime. Each plan is limited to one registered vehicle.',
   },
 ]

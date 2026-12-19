@@ -23,6 +23,7 @@ import hero from './singletons/hero'
 import heroLights from './singletons/heroLights'
 import washesSection from './singletons/washesSection'
 import howSection from './singletons/howSection'
+import washClubSection from './singletons/washClubSection'
 import locationsSection from './singletons/locationsSection'
 import bays from './singletons/bays'
 import testimonialSection from './singletons/testimonialSection'
@@ -55,6 +56,7 @@ export const SINGLETON_TYPES = [
   'heroLights',
   'washesSection',
   'howSection',
+  'washClubSection',
   'locationsSection',
   'bays',
   'testimonialSection',
@@ -95,6 +97,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   heroLights,
   washesSection,
   howSection,
+  washClubSection,
   locationsSection,
   bays,
   testimonialSection,
